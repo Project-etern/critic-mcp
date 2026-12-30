@@ -166,4 +166,4 @@ Runs unit tests (WCAG contrast math & presets), live Playwright E2E tests agains
 
 ---
 
-Built by **Project** · YouTube / [WorkIT](https://myworkit.ru)
+Built by **Project** · [YouTube](https://www.youtube.com/@Project-etern)
