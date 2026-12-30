@@ -1,0 +1,62 @@
+{
+  "name": "critic-mcp",
+  "version": "0.1.0",
+  "description": "Deterministic visual & geometric UI QA for AI coding agents — MCP server + standalone CLI with zero LLM tokens.",
+  "license": "MIT",
+  "author": "Project",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Project-etern/critic-mcp.git"
+  },
+  "homepage": "https://github.com/Project-etern/critic-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/Project-etern/critic-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "playwright",
+    "visual-qa",
+    "ui-testing",
+    "layout-audit",
+    "accessibility",
+    "wcag",
+    "ai-agents",
+    "cursor",
+    "claude-code",
+    "cli"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "critic-mcp": "./dist/bin/critic-mcp.js",
+    "critic": "./dist/bin/critic-mcp.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -w -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "demo": "node dist/bin/critic-mcp.js",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "playwright": "^1.65.2",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  }
+}

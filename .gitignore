@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Local secrets & environment
+.env
+.env.*
+!.env.example
+
+# Generated audit outputs & temp artifacts
+.critic-mcp/
+critic-reports/
+tmp/
+*.log
+npm-debug.log*
+
+# Test & coverage
+coverage/
+test-results/
+playwright-report/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
