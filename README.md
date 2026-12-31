@@ -1,10 +1,13 @@
-# critic-mcp
+# Critic MCP (`ui-critic-mcp`)
+
+[![npm version](https://img.shields.io/npm/v/ui-critic-mcp?color=34D399&label=npm)](https://www.npmjs.com/package/ui-critic-mcp)
+[![License: MIT](https://img.shields.io/badge/license-MIT-38BDF8.svg)](./LICENSE)
 
 **Deterministic visual & geometric UI QA for AI coding agents — MCP server + standalone CLI. Zero LLM tokens.**
 
-AI agents love saying *"Done! The UI looks clean"* while mobile has horizontal scroll, badges collide with headlines, buttons clip text, and contrast fails WCAG. **`critic-mcp`** gives Cursor, Claude Code, Antigravity, Windsurf, and CI pipelines a ruthless headless-Chromium DOM X-Ray that pinpoints every layout bug with CSS selectors, pixel coordinates, and annotated screenshots — so your agent fixes the UI in a loop until **`PASS`**.
+AI agents love saying *"Done! The UI looks clean"* while mobile has horizontal scroll, badges collide with headlines, buttons clip text, and contrast fails WCAG. **`ui-critic-mcp`** gives Cursor, Claude Code, Antigravity, Windsurf, and CI pipelines a ruthless headless-Chromium DOM X-Ray that pinpoints every layout bug with CSS selectors, pixel coordinates, and annotated screenshots — so your agent fixes the UI in a loop until **`PASS`**.
 
-![Critic MCP Before vs After Comparison](./assets/demo/before-after.png)
+![Critic MCP Before vs After Comparison](https://raw.githubusercontent.com/Project-etern/critic-mcp/main/assets/demo/before-after.png)
 
 ---
 
@@ -22,32 +25,30 @@ AI agents love saying *"Done! The UI looks clean"* while mobile has horizontal s
 ### 1. Run as Standalone CLI
 
 ```bash
-npm install
-npm run build
-npx playwright install chromium
-
-# Audit any local dev server, production URL, or local HTML file
-npx critic-mcp audit http://localhost:3000
+# Audit any local dev server, production URL, or local HTML file (zero setup)
+npx -y ui-critic-mcp audit http://localhost:3000
 
 # Audit with Telegram Mini App & Shorts 9:16 safe zones
-npx critic-mcp audit http://localhost:3000 -v mobile,desktop,telegram-mini-app
+npx -y ui-critic-mcp audit http://localhost:3000 -v mobile,desktop,telegram-mini-app
 
 # Compare Before vs After (accepts URLs, HTML files, or saved report.json files)
-npx critic-mcp compare ./demo/broken.html ./demo/fixed.html -o ./qa-diff
+npx -y ui-critic-mcp compare ./before.html ./after.html -o ./qa-diff
 ```
+
+> First time using Playwright? If Chromium isn't installed yet (and Chrome/Edge isn't on your system), run `npx playwright install chromium` once.
 
 Exit codes follow standard CI conventions: `0` on `PASS`, `1` on `REVISE`, `2` on runtime error.
 
 ### 2. Connect as MCP Server (Cursor / Claude Code / Antigravity / Windsurf)
 
-Add `critic-mcp` to your MCP config (`mcp.json` / `claude_desktop_config.json` / Antigravity MCP settings):
+Add `ui-critic-mcp` to your MCP config (`mcp.json` / `claude_desktop_config.json` / Antigravity MCP settings):
 
 ```json
 {
   "mcpServers": {
     "critic": {
       "command": "npx",
-      "args": ["-y", "critic-mcp"]
+      "args": ["-y", "ui-critic-mcp"]
     }
   }
 }
@@ -146,10 +147,10 @@ Accepts either two saved `report.json` paths OR two live URLs/HTML files. Comput
 ## Visual Output Gallery
 
 ### Contact Sheet (Mobile + Desktop X-Ray with Overflow Gutter)
-![Contact Sheet Before](./assets/demo/contact-sheet-before.png)
+![Contact Sheet Before](https://raw.githubusercontent.com/Project-etern/critic-mcp/main/assets/demo/contact-sheet-before.png)
 
 ### Telegram Mini App Safe-Zone Detection (`-v telegram-mini-app`)
-![Telegram Mini App Safe Zone Audit](./assets/demo/tma-safe-zone.png)
+![Telegram Mini App Safe Zone Audit](https://raw.githubusercontent.com/Project-etern/critic-mcp/main/assets/demo/tma-safe-zone.png)
 
 ---
 

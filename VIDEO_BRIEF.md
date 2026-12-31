@@ -5,8 +5,9 @@
 ---
 
 ## 1. Название и GitHub URL
-- **Продукт:** `critic-mcp` (*Critic MCP · by Project*)
-- **Репозиторий:** `https://github.com/Project-etern/critic-mcp` *(сейчас Private, перед публикацией ролика переводится в Public)*
+- **Продукт:** `Critic MCP` · npm: `ui-critic-mcp` (*by Project*)
+- **GitHub (Public):** `https://github.com/Project-etern/critic-mcp`
+- **npm:** `https://www.npmjs.com/package/ui-critic-mcp`
 - **Стек:** TypeScript (Node.js) + Playwright (headless Chromium) + официальный `@modelcontextprotocol/sdk`
 
 ---
@@ -25,10 +26,10 @@
 
 ```bash
 # 1. Мгновенный DOM-рентген локального проекта (Mobile + Desktop + Telegram Mini App)
-npx critic-mcp audit http://localhost:3000 -v mobile,desktop,telegram-mini-app
+npx -y ui-critic-mcp audit http://localhost:3000 -v mobile,desktop,telegram-mini-app
 
 # 2. Визуальное доказательство «До / После» на одном листе
-npx critic-mcp compare ./demo/broken.html ./demo/fixed.html -o ./qa-diff
+npx -y ui-critic-mcp compare ./demo/broken.html ./demo/fixed.html -o ./qa-diff
 ```
 
 Компактный конфиг для Cursor / Claude Code / Antigravity (4 строки JSON):
@@ -36,7 +37,7 @@ npx critic-mcp compare ./demo/broken.html ./demo/fixed.html -o ./qa-diff
 ```json
 {
   "mcpServers": {
-    "critic": { "command": "npx", "args": ["-y", "critic-mcp"] }
+    "critic": { "command": "npx", "args": ["-y", "ui-critic-mcp"] }
   }
 }
 ```

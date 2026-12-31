@@ -1,9 +1,9 @@
 {
-  "name": "critic-mcp",
+  "name": "ui-critic-mcp",
   "version": "0.1.0",
   "description": "Deterministic visual & geometric UI QA for AI coding agents — MCP server + standalone CLI with zero LLM tokens.",
   "license": "MIT",
-  "author": "Project",
+  "author": "Project <myworkit.help@gmail.com>",
   "repository": {
     "type": "git",
     "url": "https://github.com/Project-etern/critic-mcp.git"
@@ -11,6 +11,9 @@
   "homepage": "https://github.com/Project-etern/critic-mcp#readme",
   "bugs": {
     "url": "https://github.com/Project-etern/critic-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "keywords": [
     "mcp",
@@ -30,11 +33,12 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "critic-mcp": "./dist/bin/critic-mcp.js",
-    "critic": "./dist/bin/critic-mcp.js"
+    "ui-critic-mcp": "./dist/bin/critic-mcp.js",
+    "ui-critic": "./dist/bin/critic-mcp.js"
   },
   "files": [
-    "dist",
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
     "README.md",
     "LICENSE"
   ],
@@ -46,6 +50,7 @@
     "dev": "tsc -w -p tsconfig.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test",
     "demo": "node dist/bin/critic-mcp.js",
     "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
   },

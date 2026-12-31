@@ -10,14 +10,14 @@ import {
 } from "./format.js";
 
 const HELP_TEXT = `
-critic-mcp v${CRITIC_VERSION} — Deterministic visual & geometric UI QA for AI agents (by Project)
+ui-critic-mcp (Critic MCP) v${CRITIC_VERSION} — Deterministic visual & geometric UI QA for AI agents (by Project)
 
 USAGE
-  critic-mcp                          Start MCP stdio server (for Cursor / Claude Code / Antigravity / Windsurf)
-  critic-mcp serve                    Explicitly start MCP stdio server
-  critic-mcp audit <url> [options]    Run DOM X-Ray audit & generate annotated contact sheet
-  critic-mcp compare <before> <after> Compare two report.json files or two live URLs
-  critic-mcp presets                  List built-in viewport presets
+  ui-critic-mcp                          Start MCP stdio server (for Cursor / Claude Code / Antigravity / Windsurf)
+  ui-critic-mcp serve                    Explicitly start MCP stdio server
+  ui-critic-mcp audit <url> [options]    Run DOM X-Ray audit & generate annotated contact sheet
+  ui-critic-mcp compare <before> <after> Compare two report.json files or two live URLs
+  ui-critic-mcp presets                  List built-in viewport presets
 
 AUDIT OPTIONS
   -v, --viewports <list>   Comma-separated presets or WxH (default: mobile,desktop)
@@ -41,9 +41,9 @@ COMPARE OPTIONS
   --json                   Output strict JSON to stdout
 
 EXAMPLES
-  critic-mcp audit http://localhost:3000
-  critic-mcp audit http://localhost:3000 -v mobile,desktop,telegram-mini-app -o ./qa
-  critic-mcp compare ./demo/broken.html ./demo/fixed.html -o ./qa-diff
+  npx ui-critic-mcp audit http://localhost:3000
+  npx ui-critic-mcp audit http://localhost:3000 -v mobile,desktop,telegram-mini-app -o ./qa
+  npx ui-critic-mcp compare ./demo/broken.html ./demo/fixed.html -o ./qa-diff
 `.trim();
 
 function parseFlagValue(
