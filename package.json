@@ -6,7 +6,7 @@
   "author": "Project <myworkit.help@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Project-etern/critic-mcp.git"
+    "url": "git+https://github.com/Project-etern/critic-mcp.git"
   },
   "homepage": "https://github.com/Project-etern/critic-mcp#readme",
   "bugs": {
@@ -33,8 +33,8 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "ui-critic-mcp": "./dist/bin/critic-mcp.js",
-    "ui-critic": "./dist/bin/critic-mcp.js"
+    "ui-critic-mcp": "dist/bin/critic-mcp.js",
+    "ui-critic": "dist/bin/critic-mcp.js"
   },
   "files": [
     "dist/**/*.js",
